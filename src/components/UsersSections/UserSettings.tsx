@@ -536,12 +536,16 @@ const UserSettings = (props: PropsToUserSettings) => {
             <JumpLinksItem key={1} href="#account-settings">
               Account settings
             </JumpLinksItem>
-            <JumpLinksItem key={2} href="#password-policy">
-              Password policy
-            </JumpLinksItem>
-            <JumpLinksItem key={3} href="#kerberos-ticket">
-              Kerberos ticket policy
-            </JumpLinksItem>
+            {props.from !== "stage-users" && (
+              <JumpLinksItem key={2} href="#password-policy">
+                Password policy
+              </JumpLinksItem>
+            )}
+            {props.from !== "stage-users" && (
+              <JumpLinksItem key={3} href="#kerberos-ticket">
+                Kerberos ticket policy
+              </JumpLinksItem>
+            )}
             <JumpLinksItem key={4} href="#contact-settings">
               Contact settings
             </JumpLinksItem>
@@ -585,20 +589,30 @@ const UserSettings = (props: PropsToUserSettings) => {
               certData={props.certData}
               from={props.from}
             />
-            <TitleLayout
-              key={2}
-              headingLevel="h2"
-              id="password-policy"
-              text="Password policy"
-            />
-            <UsersPasswordPolicy pwdPolicyData={props.pwPolicyData || []} />
-            <TitleLayout
-              key={3}
-              headingLevel="h2"
-              id="kerberos-ticket"
-              text="Kerberos ticket"
-            />
-            <UsersKerberosTicket krbPolicyData={props.krbPolicyData || []} />
+            {props.from !== "stage-users" && (
+              <>
+                <TitleLayout
+                  key={2}
+                  headingLevel="h2"
+                  id="password-policy"
+                  text="Password policy"
+                />
+                <UsersPasswordPolicy pwdPolicyData={props.pwPolicyData || []} />
+              </>
+            )}
+            {props.from !== "stage-users" && (
+              <>
+                <TitleLayout
+                  key={3}
+                  headingLevel="h2"
+                  id="kerberos-ticket"
+                  text="Kerberos ticket"
+                />
+                <UsersKerberosTicket
+                  krbPolicyData={props.krbPolicyData || []}
+                />
+              </>
+            )}
             <TitleLayout
               key={4}
               headingLevel="h2"
