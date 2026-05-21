@@ -54,7 +54,7 @@
 - [x] Implemented
 - [x] Tests green
 - [x] Reviewed
-- [ ] Committed
+- [x] Committed
 - [ ] PR opened
 
 ## Links
